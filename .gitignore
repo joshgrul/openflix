@@ -1,0 +1,7 @@
+/dist/
+/downloads/
+/openflix
+/openflix.exe
+/settings.json
+.env
+*.partial

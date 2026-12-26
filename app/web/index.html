@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <meta name="color-scheme" content="light dark">
+  <title>OpenFlix</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="film-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 4v16M17 4v16M3 9h4m-4 6h4M17 9h4m-4 6h4"/></symbol>
+    <symbol id="upload-icon" viewBox="0 0 24 24"><path d="M12 16V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="server-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M12 7.5h5M12 16.5h5"/></symbol>
+    <symbol id="settings-icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="var(--panel)"/><circle cx="16" cy="12" r="2" fill="var(--panel)"/><circle cx="11" cy="17" r="2" fill="var(--panel)"/></symbol>
+    <symbol id="spark-icon" viewBox="0 0 24 24"><path d="M12 3c.8 5.1 3.4 7.7 8.5 8.5-5.1.8-7.7 3.4-8.5 8.5-.8-5.1-3.4-7.7-8.5-8.5C8.6 10.7 11.2 8.1 12 3zM20 3v4M18 5h4"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="moon-icon" viewBox="0 0 24 24"><path d="M20.5 15a8.7 8.7 0 0 1-11.6-11 8.8 8.8 0 1 0 11.6 11z"/></symbol>
+    <symbol id="drive-icon" viewBox="0 0 24 24"><rect x="3" y="14" width="18" height="6" rx="2"/><path d="m3.5 15 2.8-9a2 2 0 0 1 1.9-1.5h7.6a2 2 0 0 1 1.9 1.5l2.8 9M7 17h.01m3 0h.01"/></symbol>
+    <symbol id="folder-icon" viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="music-icon" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="15.5" rx="3" ry="2.5"/></symbol>
+    <symbol id="play-icon" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+    <symbol id="chevron-icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  </svg>
+
+  <div id="loader" class="loader" role="status"><img src="/logo.svg" width="60" height="60" alt=""><span>Opening OpenFlix…</span></div>
+
+  <main id="sign-in" class="entry" hidden>
+    <div class="entry-card">
+      <img src="/logo.svg" width="76" height="76" class="entry-mark" alt="">
+      <h1 id="entry-title">OpenFlix</h1>
+      <p id="entry-copy" class="muted"></p>
+      <form id="sign-in-form">
+        <label for="entry-password">Admin password</label>
+        <input id="entry-password" type="password" autocomplete="current-password" maxlength="256" required>
+        <div id="entry-confirm-field" hidden>
+          <label for="entry-confirm">Confirm password</label>
+          <input id="entry-confirm" type="password" autocomplete="new-password" maxlength="256">
+        </div>
+        <button id="entry-submit" class="primary" type="submit">Sign in</button>
+      </form>
+      <p id="entry-note" class="status" role="status"></p>
+    </div>
+  </main>
+
+  <div id="shell" class="shell" hidden>
+    <aside class="sidebar">
+      <a class="brand" href="#library" aria-label="OpenFlix library">
+        <img src="/logo.svg" alt="" width="44" height="44">
+        <span><strong id="product-name">OpenFlix</strong><small id="product-subtitle" hidden>OpenFlix integrated</small></span>
+      </a>
+      <nav id="navigation" aria-label="Navigation">
+        <a href="#library"><svg aria-hidden="true"><use href="#film-icon"/></svg>Library</a>
+        <a href="#upload"><svg aria-hidden="true"><use href="#upload-icon"/></svg>Uploads</a>
+        <a href="#status"><svg aria-hidden="true"><use href="#server-icon"/></svg>Server status</a>
+        <a href="#settings"><svg aria-hidden="true"><use href="#settings-icon"/></svg>Management</a>
+        <a href="#agents" id="agents-link" hidden><svg aria-hidden="true"><use href="#spark-icon"/></svg>AI &amp; agents</a>
+      </nav>
+      <div class="account">
+        <button id="theme" class="icon-button" type="button" title="Toggle dark mode" aria-label="Dark mode" aria-pressed="false"><svg aria-hidden="true"><use href="#moon-icon"/></svg></button>
+        <button id="sign-out" class="button quiet" type="button">Sign out</button>
+      </div>
+    </aside>
+    <main id="workspace" class="workspace" aria-label="OpenFlix workspace">
+      <section id="library" data-page class="screen" aria-labelledby="library-title" hidden>
+        <header class="page-head">
+          <div><h1 id="library-title">Library</h1><p id="library-count" class="muted"></p></div>
+          <a class="button primary" href="#upload"><svg aria-hidden="true"><use href="#upload-icon"/></svg>Add media</a>
+        </header>
+        <div id="library-hero" class="hero" hidden>
+          <div>
+            <p id="hero-kind" class="hero-kicker"></p>
+            <h2 id="hero-title"></h2>
+            <p id="hero-copy"></p>
+            <button id="hero-action" class="button hero-button" type="button"><svg aria-hidden="true"><use href="#play-icon"/></svg><span>Play</span></button>
+          </div>
+          <div class="hero-graphic" aria-hidden="true"><i></i><i></i><i></i><img src="/logo.svg" alt=""></div>
+        </div>
+        <div id="library-tools" class="library-tools" hidden>
+          <div class="segments" id="media-tabs" role="group" aria-label="Media type">
+            <button type="button" data-kind="">Overview</button>
+            <button type="button" data-kind="all">All media</button>
+            <button type="button" data-kind="Movies">Movies</button>
+            <button type="button" data-kind="Shows">Shows</button>
+            <button type="button" data-kind="Music">Music</button>
+          </div>
+          <label class="search"><svg aria-hidden="true"><use href="#search-icon"/></svg><input id="search" type="search" placeholder="Find a title or folder" aria-label="Find a title or folder"></label>
+          <select id="folder" aria-label="Filter by folder"><option value="">All folders</option></select>
+          <select id="sort" aria-label="Sort titles"><option value="recent">Recently added</option><option value="title">Title A–Z</option></select>
+        </div>
+        <p id="library-note" class="status" role="status"></p>
+        <div id="library-items"></div>
+        <div id="library-more" class="footer-controls" hidden>
+          <button id="show-more" class="button" type="button">Show more</button>
+        </div>
+      </section>
+
+      <section id="player" data-page class="screen" aria-labelledby="player-title" hidden>
+        <a href="#library" class="back">‹ Library</a>
+        <header class="page-head playback-head">
+          <div><h1 id="player-title"></h1><p id="player-details" class="muted"></p></div>
+        </header>
+        <div id="media-frame" class="media-frame"></div>
+        <div class="playback-actions">
+          <label class="inline-field">Speed
+            <select id="speed"><option value="0.75">0.75×</option><option value="1" selected>Normal</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+          </label>
+          <button type="button" class="button" id="restart">Start over</button>
+          <a id="download" class="button" download>Download original</a>
+        </div>
+        <p id="player-note" class="status" role="status"></p>
+      </section>
+
+      <section id="upload" data-page class="screen" aria-labelledby="upload-title" hidden>
+        <header class="page-head"><div><h1 id="upload-title">Uploads</h1><p class="muted">Add files from this device or bring in a whole folder.</p></div></header>
+        <div class="upload-layout">
+          <div class="panel">
+            <div class="field-line">
+              <div><label for="upload-kind">Add to</label><select id="upload-kind"><option>Movies</option><option>Shows</option><option>Music</option></select></div>
+              <div class="grow"><label for="upload-folder">Destination folder <small>Optional</small></label><input id="upload-folder" type="text" maxlength="240" placeholder="e.g. Weekend collection"></div>
+            </div>
+            <div id="drop-zone" class="drop-zone">
+              <div class="upload-glyph"><svg aria-hidden="true"><use href="#upload-icon"/></svg></div>
+              <h2>Drop files or folders</h2>
+              <div class="file-options">
+                <label class="button file-picker">Choose files<input id="pick-files" type="file" multiple></label>
+                <label class="button file-picker">Add folder<input id="pick-folder" type="file" webkitdirectory multiple></label>
+              </div>
+            </div>
+            <div class="upload-actions">
+              <button type="button" class="primary" id="start-upload" disabled>Upload selected files and folders</button>
+              <button type="button" class="button" id="stop-upload" hidden>Stop batch</button>
+              <button type="button" class="button quiet" id="clear-upload" disabled>Clear queue</button>
+            </div>
+            <label class="checkbox-row"><input type="checkbox" id="keep-awake" checked> Keep screen awake during uploads</label>
+            <p id="upload-note" class="status" role="status"></p>
+            <progress id="upload-progress" value="0" max="100" hidden aria-label="Current upload progress"></progress>
+          </div>
+          <section class="panel queue-panel" aria-labelledby="queue-title">
+            <div class="panel-head"><h2 id="queue-title">Queue</h2><span id="queue-total" class="muted"></span></div>
+            <p id="queue-empty" class="muted">Files you select will appear here.</p>
+            <ul id="queue-items" class="item-list" aria-label="Files queued for upload"></ul>
+          </section>
+        </div>
+      </section>
+
+      <section id="status" data-page class="screen" aria-labelledby="status-title" hidden>
+        <header class="page-head"><div><h1 id="status-title">Server status</h1><p id="status-summary" class="muted"></p></div><div class="upload-actions"><button id="refresh-status" class="button" type="button">Refresh</button><button id="stop-server" class="button danger" type="button" hidden>Stop server</button></div></header>
+        <div id="status-cards" class="status-cards"></div>
+        <section class="panel drive-panel">
+          <div class="panel-head">
+            <div class="icon-title"><svg aria-hidden="true"><use href="#drive-icon"/></svg><div><h2>Media storage</h2><p id="drive-status-path" class="muted"></p></div></div>
+            <a class="button" href="#settings">Manage</a>
+          </div>
+          <div class="drive-usage" id="drive-status-usage"></div>
+        </section>
+        <p id="status-note" class="status" role="status"></p>
+      </section>
+
+      <section id="settings" data-page class="screen" aria-labelledby="settings-title" hidden>
+        <header class="page-head"><div><h1 id="settings-title">Management</h1></div></header>
+        <div class="settings-layout">
+          <section class="panel" id="storage-settings">
+            <div class="icon-title"><svg aria-hidden="true"><use href="#drive-icon"/></svg><div><h2>Dedicated media folder</h2><p class="muted">Choose a folder on the computer running the server.</p></div></div>
+            <div class="drive-usage" id="drive-settings-usage"></div>
+            <form id="drive-form">
+              <label for="drive-path">Folder path</label>
+              <input id="drive-path" type="text" required maxlength="4096" spellcheck="false">
+              <p id="drive-hint" class="hint">Changing the location switches the library to that folder. Existing files stay on the previous drive.</p>
+              <button class="primary" type="submit">Use this folder</button>
+            </form>
+            <p id="drive-note" class="status" role="status"></p>
+          </section>
+          <section class="panel" id="domain-settings">
+            <h2>Custom domain</h2>
+            <p class="muted">Set the HTTPS address you’ll use to reach this app.</p>
+            <form id="domain-form">
+              <label for="domain">Domain name</label>
+              <input id="domain" type="text" autocapitalize="none" spellcheck="false" maxlength="512" placeholder="media.example.com">
+              <p class="hint">Forward your HTTPS proxy to this local server, then restart the server with this domain enabled. You set up DNS and HTTPS separately.</p>
+              <button class="primary" type="submit">Save domain</button>
+            </form>
+            <p id="domain-note" class="status" role="status"></p>
+          </section>
+          <section class="panel" id="password-settings">
+            <h2>Admin password</h2>
+            <form id="password-form">
+              <label for="current-password">Current password</label>
+              <input id="current-password" type="password" autocomplete="current-password" maxlength="256" required>
+              <label for="new-password">New password</label>
+              <input id="new-password" type="password" autocomplete="new-password" maxlength="256" required>
+              <button class="primary" type="submit">Change password</button>
+            </form>
+            <p id="password-note" class="status" role="status"></p>
+          </section>
+        </div>
+      </section>
+
+      <section id="agents" data-page class="screen" aria-labelledby="agents-title" hidden>
+        <header class="page-head"><div><h1 id="agents-title">AI &amp; agents</h1><p class="muted">Connect a model and give each assistant its own instructions.</p></div></header>
+        <div id="agents-workspace"></div>
+        <p id="agents-note" class="status" role="status"></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
